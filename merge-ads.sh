@@ -31,6 +31,15 @@ if [ -s "$TEMP_DIR/cas.txt" ] && (grep -qi "<!doctype\|<html\|<body" "$TEMP_DIR/
     echo "" > "$TEMP_DIR/cas.txt"
 fi
 
+# CAS checker (Dec 2026) requires this line, but it is missing from the public
+# cas.ai/app-ads.txt download (their list has 8262 lines, public file 8261).
+# Append it if the remote file doesn't already include it.
+CAS_REQUIRED_LINE="cas.ai, c88dd262-202d-4be0-8b35-2af53a9eb6bf, DIRECT"
+if ! grep -qF "$CAS_REQUIRED_LINE" "$TEMP_DIR/cas.txt"; then
+    echo "⚠ Required CAS line missing from remote file; appending manually"
+    echo "$CAS_REQUIRED_LINE" >> "$TEMP_DIR/cas.txt"
+fi
+
 # Function to ensure file ends with newline
 ensure_newline() {
     local file="$1"
@@ -71,10 +80,16 @@ echo "Merging sources..."
         echo "# ========== Yandex =========="
         cat "$YANDEX_LOCAL"
     fi
-    
+} > "$TEMP_DIR/combined.txt"
+
+# Statistics must count the combined content (previous version grepped a
+# combined.txt that was never created, so the count was always 0)
+ENTRY_COUNT=$(grep -vc "^#\|^[[:space:]]*$" "$TEMP_DIR/combined.txt" 2>/dev/null || echo 0)
+
+{
+    cat "$TEMP_DIR/combined.txt"
     echo ""
     echo "# ========== Statistics =========="
-    ENTRY_COUNT=$(grep -vc "^#\|^[[:space:]]*$" "$TEMP_DIR/combined.txt" 2>/dev/null || echo 0)
     echo "# Total entries: $ENTRY_COUNT"
     echo "# Generated: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
 } > "$OUTPUT_FILE"

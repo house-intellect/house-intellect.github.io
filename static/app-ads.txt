@@ -1,5 +1,5 @@
 # Consolidated app-ads.txt
-# Last Updated: 2026-12-24 04:21:22 UTC
+# Last Updated: 2026-12-24 09:53:18 UTC
 # Generated from: CAS, Appodeal, Yandex
 # NOTE: Content from each provider is preserved exactly as-is without any modifications
 
@@ -8265,6 +8265,7 @@ yieldmo.com, 3377199372461613093, RESELLER
 yieldmo.com, 3746143199094055132, RESELLER
 yieldmo.com, 2719019867620450718, RESELLER
 zetaglobal.net, 546, RESELLER
+cas.ai, c88dd262-202d-4be0-8b35-2af53a9eb6bf, DIRECT
 # ========== Appodeal ==========
 #Updated 31.03.2026
 
@@ -13467,5 +13468,5 @@ rubiconproject.com, 27714, RESELLER, 0bfd66d529a55807
 orbrx.ai, 8000869124, RESELLER
 
 # ========== Statistics ==========
-# Total entries: 0
-# Generated: 2026-12-24 04:21:22 UTC
+# Total entries: 10902
+# Generated: 2026-12-24 09:53:18 UTC
