@@ -11,8 +11,9 @@ TEMP_DIR="temp_ads"
 APPODEAL_LOCAL="$STATIC_DIR/app_ads_txt.txt"
 YANDEX_LOCAL="$STATIC_DIR/app-ads ya ru.txt"
 
-# Public Remote Sources
-CAS_URL="https://cas.ai/app-ads.txt"
+# Personal CAS file (per CAS techsupport, Dec 2026): contains the full CAS list
+# plus the app-specific line missing from the generic cas.ai/app-ads.txt
+CAS_URL="https://vc88dd262.cas-apps.com/app-ads.txt"
 
 # Create temp directory
 mkdir -p "$TEMP_DIR"
@@ -31,9 +32,8 @@ if [ -s "$TEMP_DIR/cas.txt" ] && (grep -qi "<!doctype\|<html\|<body" "$TEMP_DIR/
     echo "" > "$TEMP_DIR/cas.txt"
 fi
 
-# CAS checker (Dec 2026) requires this line, but it is missing from the public
-# cas.ai/app-ads.txt download (their list has 8262 lines, public file 8261).
-# Append it if the remote file doesn't already include it.
+# CAS checker (Dec 2026) requires this line; the personal CAS file normally
+# includes it. Safeguard: append it if the remote file ever drops it again.
 CAS_REQUIRED_LINE="cas.ai, c88dd262-202d-4be0-8b35-2af53a9eb6bf, DIRECT"
 if ! grep -qF "$CAS_REQUIRED_LINE" "$TEMP_DIR/cas.txt"; then
     echo "⚠ Required CAS line missing from remote file; appending manually"
