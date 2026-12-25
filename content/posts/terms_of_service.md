@@ -4,7 +4,9 @@ date: 2026-12-23T12:00:00+03:00
 draft: false
 ---
 These Terms of Service govern your use of the applications published by
-house-intellect on Google Play, including Month-End Calendar. By downloading
+house-intellect on Google Play, including Month-End Calendar,
+Network DPI Probe, NFC Task Admin, Simple Password Manager and IoT Battery
+Charger. By downloading
 or using an application, you agree to these terms. If you do not agree, please
 do not use the application.
 
