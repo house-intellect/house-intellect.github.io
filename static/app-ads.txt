@@ -1,5 +1,5 @@
 # Consolidated app-ads.txt
-# Last Updated: 2026-12-25 04:00:19 UTC
+# Last Updated: 2026-12-26 03:59:08 UTC
 # Generated from: CAS, Appodeal, Yandex
 # NOTE: Content from each provider is preserved exactly as-is without any modifications
 
@@ -13469,4 +13469,4 @@ orbrx.ai, 8000869124, RESELLER
 
 # ========== Statistics ==========
 # Total entries: 10902
-# Generated: 2026-12-25 04:00:19 UTC
+# Generated: 2026-12-26 03:59:08 UTC
