@@ -1,0 +1,15 @@
+# Personal Yandex app-ads.txt diff
+# The real Yandex app-ads.txt lives behind the Yandex Ads personal account
+# (auth-banned; no auth token issued for GitHub runners), so the nightly
+# merge script cannot fetch it. Instead, whenever the partner troubleshooting
+# page (https://partner.yandex.ru/v2/inapp/app/19198867/) reports "add these
+# missing lines", paste them below. merge-ads.sh appends any line absent from
+# "app-ads ya ru.txt", building our own complete version of the file.
+#
+# Last diff pasted: 2027-01-02, app 19198867 (Ежедневная Статистика Доходов CAS.AI)
+video.unrulymedia.com, 3890682751, RESELLER, 98c21ef9a666c68b
+video.unrulymedia.com, 894246135, RESELLER, 98c21ef9a666c68b
+video.unrulymedia.com, 158727213, RESELLER, 98c21ef9a666c68b
+video.unrulymedia.com, 630415254, RESELLER, 98c21ef9a666c68b
+video.unrulymedia.com, 201313863, RESELLER, 98c21ef9a666c68b
+media.net, 8CUUQ286L, RESELLER, 818f58666cabc936

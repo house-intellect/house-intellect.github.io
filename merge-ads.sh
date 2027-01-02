@@ -11,6 +11,13 @@ TEMP_DIR="temp_ads"
 APPODEAL_LOCAL="$STATIC_DIR/app_ads_txt.txt"
 YANDEX_LOCAL="$STATIC_DIR/app-ads ya ru.txt"
 
+# Personal Yandex diff (Jugaad, Jan 2027): the real Yandex app-ads.txt sits
+# behind the Yandex Ads personal account (auth-banned, no token for GitHub
+# runners), so we cannot fetch it nightly. The troubleshooting page at
+# partner.yandex.ru hands us the missing lines instead; they are stored in
+# this file and appended below, creating our own complete Yandex section.
+YANDEX_PATCH_LOCAL="$STATIC_DIR/app-ads-yandex-patch.txt"
+
 # Personal CAS file (per CAS techsupport, Dec 2026): contains the full CAS list
 # plus the app-specific line missing from the generic cas.ai/app-ads.txt
 CAS_URL="https://vc88dd262.cas-apps.com/app-ads.txt"
@@ -57,6 +64,30 @@ if [ -f "$YANDEX_LOCAL" ] && [ -s "$YANDEX_LOCAL" ]; then
     ensure_newline "$YANDEX_LOCAL"
 fi
 
+# Build the effective Yandex section: base file + any patch lines it lacks.
+# Idempotent: a line already present (exact match) is not appended again, so
+# re-running the script or re-pasting a diff never duplicates entries.
+YANDEX_EFFECTIVE="$TEMP_DIR/yandex.txt"
+: > "$YANDEX_EFFECTIVE"
+if [ -f "$YANDEX_LOCAL" ] && [ -s "$YANDEX_LOCAL" ]; then
+    cat "$YANDEX_LOCAL" >> "$YANDEX_EFFECTIVE"
+fi
+if [ -f "$YANDEX_PATCH_LOCAL" ] && [ -s "$YANDEX_PATCH_LOCAL" ]; then
+    echo "Applying Yandex patch lines..."
+    PATCH_ADDED=0
+    while IFS= read -r line || [ -n "$line" ]; do
+        # Skip comments and blank lines
+        case "$line" in ''|\#*) continue ;; esac
+        if ! grep -qFx -- "$line" "$YANDEX_EFFECTIVE"; then
+            echo "  + adding missing Yandex line: $line"
+            echo "$line" >> "$YANDEX_EFFECTIVE"
+            PATCH_ADDED=$((PATCH_ADDED + 1))
+        fi
+    done < "$YANDEX_PATCH_LOCAL"
+    echo "  Yandex patch lines added: $PATCH_ADDED"
+fi
+ensure_newline "$YANDEX_EFFECTIVE"
+
 # Combine all sources WITHOUT any normalization - preserve exactly as they are
 echo "Merging sources..."
 {
@@ -76,9 +107,9 @@ echo "Merging sources..."
         cat "$APPODEAL_LOCAL"
     fi
     
-    if [ -f "$YANDEX_LOCAL" ] && [ -s "$YANDEX_LOCAL" ]; then
+    if [ -s "$YANDEX_EFFECTIVE" ]; then
         echo "# ========== Yandex =========="
-        cat "$YANDEX_LOCAL"
+        cat "$YANDEX_EFFECTIVE"
     fi
 } > "$TEMP_DIR/combined.txt"
 
